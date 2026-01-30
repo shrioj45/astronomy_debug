@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>COSMOSPHERE — The Architecture of the Universe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #e5e7eb;
+  overflow-x: hidden;
+  -webkit-font-smoothing:antialiased;
+
+  
+  background-color: #201d397f; 
+  background-image: url('https://images.pexels.com/photos/7311921/pexels-photo-7311921.jpeg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; 
+  background-blend-mode: overlay;
+}
+
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 78px;
+  background: linear-gradient(90deg, rgba(2,6,23,0.95), rgba(2,6,23,0.85));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  z-index: 200;
+  gap: 12px;
+}
+.navbar strong { font-size: 1.05rem; letter-spacing: 1px; }
+.nav-links {
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+.nav-links a {
+  color: #d1d5db;
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.nav-links a:hover { background: rgba(255,255,255,0.03); color: #fff; }
+
+
+.hero {
+  margin-top: 78px;
+  min-height: 70vh;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.85)),
+    url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1600&q=60") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 60px;
+}
+.hero-text { width: 55%; }
+.hero h1 { font-size: clamp(28px, 5vw, 58px); margin-bottom: 18px; line-height:1.02; }
+.hero p { font-size: 18px; line-height: 1.7; color: #cbd5e1; }
+
+
+section { padding: 80px 40px; }
+.bigbang { background: transparent; }
+.bigbang-content {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.bigbang-text { flex: 1 1 420px; padding-right: 20px; color: #dbeafe; }
+.bigbang-visual {
+  flex: 0 0 420px;
+  height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(circle, #6366f1, #020617);
+  display:flex;
+  transition: transform .25s ease, box-shadow .25s ease;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.bigbang-visual:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+}
+
+
+.bigbang-visual .image {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+
+.bigbang-visual a { display:block; width:100%; height:100%; }
+
+
+.galaxies { background: linear-gradient(180deg, rgba(0, 0, 0, 0.434), rgba(2,6,23,0.12)); }
+.galaxy-grid { display:flex; flex-wrap:wrap; gap:20px; margin-top:20px; }
+.galaxy { flex: 1 1 calc(33.333% - 20px); min-width:240px; }
+.galaxy-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding: 22px;
+  border-radius: 14px;
+  transition: transform .28s ease, box-shadow .28s;
+  cursor: pointer;
+  border:1px solid rgba(255,255,255,0.03);
+}
+.galaxy-card:hover { transform: translateY(-8px); box-shadow: 0 14px 30px rgba(0,0,0,0.5); }
+
+
+.galaxy-card h3 {
+  color: #ffffff;
+}
+.galaxy-card p {
+  color: #dbeafe;
+}
+
+.galaxy-grid .galaxy:first-child .galaxy-card h3 {
+  color: #ffffff;
+}
+
+
+.stars { padding-top: 40px; }
+.star-layout { display:flex; gap:20px; flex-wrap:wrap; align-items:center; }
+.star-image {
+  width: 420px;
+  height: 260px;
+  border-radius: 12px;
+  border-color: aqua;
+  border-width: 10px;
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  overflow:hidden;
+}
+.star-image img { width:100%; height:100%; object-fit:cover; display:block; }
+
+/* FAQ */
+.faq { background: transparent; margin-top: 10px; }
+.faq-item { border-bottom: 1px solid #1f2937; padding: 18px; cursor: pointer; }
+.faq-item .q { font-weight:600; color:#e6eef8; }
+.answer { display: none; padding: 10px 18px; color:#9ca3af; }
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  z-index: 300;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal.open { display:flex; }
+.modal-box {
+  width: 95%;
+  max-width: 720px;
+  background: #021025;
+  margin: 0 auto;
+  padding: 28px;
+  border-radius: 16px;
+  border:1px solid rgba(255,255,255,0.04);
+}
+
+/* FOOTER */
+footer { padding: 60px; background: #000; color: #9ca3af; text-align:center; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero { padding: 28px; min-height: 60vh; }
+  .bigbang-content { flex-direction:column; }
+  .galaxy { flex: 1 1 100%; }
+  .star-image, .bigbang-visual { width:100%; height:260px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar" role="navigation" aria-label="Main">
+  <strong>COSMOSPHERE</strong>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#home">Home</a>
+    <a href="#origins">Origins</a>
+    <a href="#structures">Structures</a>
+    <a href="#glossary" id="openGlossary">Glossary</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero" aria-label="Hero">
+  <div class="hero-text">
+    <h1>The Universe, Explained</h1>
+    <p>
+      Cosmology seeks to understand the origin, evolution, structure,
+      and ultimate fate of the universe. From the Big Bang to dark energy,
+      COSMOSPHERE explores the deepest questions ever asked by humanity.
+    </p>
+    <p style="margin-top:14px;">
+      <a href="#origins" style="display:inline-block;padding:10px 14px;border-radius:10px;background:#6366f1;color:white;text-decoration:none;">Know about BIG BANG </a>
+      <a href="#structures" style="display:inline-block;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);color:#dbeafe;text-decoration:none;margin-left:8px;"> Cosmic Structures</a>
+    </p>
+  </div>
+</section>
+
+<!-- BIG BANG -->
+<section id="origins" class="bigbang" aria-labelledby="bigbang-heading">
+  <div class="bigbang-content">
+    <div class="bigbang-text">
+      <h2 id="bigbang-heading">The Big Bang</h2>
+      <p>
+        The universe began approximately 13.8 billion years ago from
+        an extremely hot, dense state. Space itself expanded, cooling
+        and forming the fundamental particles that would later become
+        atoms, stars, and galaxies.
+        The Big Bang is the leading scientific theory that the universe expanded from an extremely hot, dense singularity approximately 13.8 billion years ago. Rather than an explosion in space, it was an expansion of space itself, creating matter, time, and energy. It explains the, cosmic microwave background, and ongoing universal expansion. 
+      </p>
+      <p style="margin-top:12px;">
+        <a href="https://en.wikipedia.org/wiki/Big_Bang" target="_blank" rel="noreferrer" style="color:#93c5fd;text-decoration:underline">Read more about BIG BANG on wikipedia
+        </a>
+        <br>
+        <br>
+        <a href="https://science.nasa.gov/universe/the-big-bang/" target="_blank" rel="noreferrer" style="color:#93c5fd;text-decoration:underline;">Learn about big bang from NASA
+          </a>
+      </p>
+      
+    </div>
+
+    <div class="bigbang-visual" aria-hidden="false" title="Click to view full image">
+      <a href="https://science.nasa.gov/universe/the-big-bang/" target="_blank" rel="noreferrer">
+        <img class="image" src="data:image/jpeg;base64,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"
+             alt="Supernova light effect">
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALAXIES -->
+<section id="structures" class="galaxies" aria-label="Galaxies and Structure">
+  <h2>Galaxies and Cosmic Structure</h2>
+  <div class="galaxy-grid">
+    <div class="galaxy">
+      <a href="https://en.wikipedia.org/wiki/Spiral_galaxy" target="_blank" rel="noreferrer" style="text-decoration:none">
+        <div class="galaxy-card">
+          <h3>Spiral Galaxies</h3>
+          <p>Rotate with vast arms of stars.</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="galaxy">
+      <a href="https://en.wikipedia.org/wiki/Elliptical_galaxy" target="_blank" rel="noreferrer" style="text-decoration:none">
+        <div class="galaxy-card">
+          <h3>Elliptical Galaxies</h3>
+          <p>Contain older stellar populations.</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="galaxy">
+      <a href="https://en.wikipedia.org/wiki/Irregular_galaxy" target="_blank" rel="noreferrer" style="text-decoration:none">
+        <div class="galaxy-card">
+          <h3>Irregular Galaxies</h3>
+          <p>Lack defined structure.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STARS -->
+<section id="origins" class="bigbang" aria-labelledby="bigbang-heading">
+  <div class="bigbang-content">
+    <div class="bigbang-text">
+      <h2 id="bigbang-heading">Life of Stars</h2>
+      <p>
+        Stars are born in cold, dense molecular clouds of dust and hydrogen gas, forming protostars that heat up under gravity. As nuclear fusion ignites, they become stable main-sequence stars (like the Sun), burning fuel for millions to trillions of years depending on their mass. Ultimately, they evolve into red giants, shed their outer layers, and die as white dwarfs, neutron stars, or black holes. 
+      </p>
+      <p style="margin-top:12px;">
+        <a href="https://en.wikipedia.org/wiki/Stellar_evolution" target="_blank" rel="noreferrer" style="color:#93c5fd;text-decoration:underline">Read more about life of stars on wikipedia
+        </a>
+        <br>
+        <br>
+        <a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noreferrer" style="color:#93c5fd;text-decoration:underline;">Learn about life of stars from NASA
+          </a>
+      </p>
+      
+    </div>
+
+    <div class="bigbang-visual" aria-hidden="false" title="Click to view full image">
+      <a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noreferrer">
+        <img class="image" src="https://futurism.com/wp-content/uploads/2014/01/f34b7c2f-63f3-4e4d-8c68-1bff8a13bc401.jpg"
+
+        alt="Supernova light effect">
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section id="origins" class="bigbang" aria-labelledby="bigbang-heading">
+  <div class="bigbang-content">
+    <div class="bigbang-text">
+      <h2 id="bigbang-heading">Black Holes</h2>
+      <p>
+        Black holes are incredibly dense regions in space with gravity so strong nothing, not even light, can escape, forming when massive stars collapse. They are defined by an event horizon (the point of no return) and a central singularity, appearing dark but often surrounded by glowing, hot accretion disks of matter spiraling in, which astronomers observe as flickers and jets. While invisible themselves, their presence is detected by their gravitational effects and radiation from nearby material, with types ranging from stellar-mass to supermassive black holes at galaxy centers. 
+      </p>
+      <p style="margin-top:12px;">
+        <a href="https://en.wikipedia.org/wiki/Black_hole" target="_blank" rel="noreferrer" style="color:#93c5fd;text-decoration:underline">Read more about black holes on wikipedia
+        </a>
+        <br>
+        <br>
+        <a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noreferrer" style="color:#93c5fd;text-decoration:underline;">Learn about black holes from NASA
+          </a>
+      </p>
+      
+    </div>
+
+    <div class="bigbang-visual" aria-hidden="false" title="Click to view full image">
+      <a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noreferrer">
+        <img class="image" src="https://images.aeonmedia.co/images/78ba87e7-7198-4468-81b5-500c505d5bc8/essay-gettyimages-1237093074.jpg?width=3840&quality=75&format=auto"
+
+        alt="Supernova light effect">
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="origins" class="bigbang" aria-labelledby="bigbang-heading">
+  <div class="bigbang-content">
+    <div class="bigbang-text">
+      <h2 id="bigbang-heading">Dark Matter & Dark Energy</h2>
+      <p>
+        Dark matter is an invisible, hypothetical substance comprising approximately 85% of the total matter in the universe. It does not interact with electromagnetic radiation—meaning it does not emit, reflect, or absorb light—making it undetectable by conventional telescopes. Its existence is inferred solely through its gravitational effects on visible matter, such as holding galaxies together and bending light (gravitational lensing). 
+      </p>
+      <p style="margin-top:12px;">
+        <a href="https://en.wikipedia.org/wiki/Dark_matter" target="_blank" rel="noreferrer" style="color:#93c5fd;text-decoration:underline">Read more about dark matter on wikipedia
+        </a>
+        <br>
+        <br>
+        <a href="https://science.nasa.gov/dark-matter/" target="_blank" rel="noreferrer" style="color:#93c5fd;text-decoration:underline;">Learn about dark matter from NASA
+          </a>
+      </p>
+      
+    </div>
+
+    <div class="bigbang-visual" aria-hidden="false" title="Click to view full image">
+      <a href="https://science.nasa.gov/dark-matter/" target="_blank" rel="noreferrer">
+        <img class="image" src="https://science.nasa.gov/wp-content/uploads/2023/10/darkmatter-kipacamnh-1200.jpg"
+
+        alt="Supernova light effect">
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- FAQ -->
+<section class="faq" aria-label="Frequently asked questions">
+  <div class="faq-item">
+    <div class="q">Is the universe infinite?</div>
+    <div class="answer">Current evidence suggests space may be infinite, but geometry and global topology remain active research topics.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="q">What existed before the Big Bang?</div>
+    <div class="answer">Physics cannot yet describe conditions before time itself. Several theories exist but none are confirmed.</div>
+  </div>
+</section>
+
+<!-- MODAL (Glossary) -->
+<div class="modal" id="glossary" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-box" role="document">
+    <h3>Cosmology Glossary</h3>
+    <p><strong>Redshift:</strong> Stretching of light due to expansion.</p>
+    <p><strong>Singularity:</strong> A point where density and curvature become infinite in classical GR.</p>
+    <p style="margin-top:18px;text-align:right;">
+      <button id="closeGlossary" style="padding:8px 12px;border-radius:8px;border:0;background:#6366f1;color:white;cursor:pointer">Close</button>
+    </p>
+  </div>
+</div>
+
+<footer>
+  Content based on modern cosmology research and observational astronomy.
+</footer>
+
+<script>
+
+const openGlossary = document.getElementById('openGlossary');
+const modal = document.getElementById('glossary');
+const closeGlossary = document.getElementById('closeGlossary');
+
+if (openGlossary && modal && closeGlossary) {
+  openGlossary.addEventListener('click', (e) => {
+    e.preventDefault();
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+  });
+  closeGlossary.addEventListener('click', () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  });
+  // close when clicking on overlay (but not inside modal-box)
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  });
+}
+
+/* FAQ accordion toggle */
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const ans = item.querySelector('.answer');
+    const isOpen = ans.style.display === 'block';
+    // close any other open answers
+    document.querySelectorAll('.faq-item .answer').forEach(a => a.style.display = 'none');
+    if (!isOpen) ans.style.display = 'block';
+  });
+});
+</script>
+
+</body>
+</html>
